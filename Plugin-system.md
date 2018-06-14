@@ -76,6 +76,14 @@ Input plugins SHOULD expect AppDirs that have been processed by linuxdeploy alre
 
 ### CLI parameters
 
+The plugin MAY implement the following parameters:
+
+ - `--plugin-patterns`: a list of filename patterns, each in a separate line. linuxdeploy will search for them in the AppDir, and will automatically run the plugin if one of the patterns matches. This is our form of auto discovery.
+   - The output MUST start with this preamble in the first line: `-//- plugin patterns -//-`. This makes sure that when the flag is not implemented, any kind of other output is ignored.
+   - Plugins SHOULD exit with an error state when the flag is not implemented which makes it easier for linuxdeploy to recognize this situation.
+   - Patterns MUST be paths relative to the AppDir root. For instance: `usr/lib/libQt5Core.so.5`.
+   - Patterns MAY contain wildcard characters. If they do, the pattern MUST start with the following prefix: `fnmatch:`. The filenames will be matched using [`fnmatch()`](http://man7.org/linux/man-pages/man3/fnmatch.3.html). Example: `usr/lib/libQt5*.so*`.
+
 
 ## Output plugins
 
