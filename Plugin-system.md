@@ -13,8 +13,11 @@ Input plugins are also known as bundling plugins. These plugins bundle resources
 
 Output plugins create actual application bundles. As the AppDir contains all sufficient data to be able to run an application on Linux systems, it is relatively easy for the plugins to create e.g., AppImages from them.
 
+# Warning
 
+![warning](https://user-images.githubusercontent.com/4503202/41386693-0677b4e6-6f83-11e8-8248-1210b3d31b50.jpg)
 
+The following text is a ***work in progress***. It will be subject to major changes until the initial stable version `1` is released.
 
 
 # Plugin specification
