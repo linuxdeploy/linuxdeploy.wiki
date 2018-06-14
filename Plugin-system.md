@@ -14,9 +14,18 @@ Input plugins are also known as bundling plugins. These plugins bundle resources
 Output plugins create actual application bundles. As the AppDir contains all sufficient data to be able to run an application on Linux systems, it is relatively easy for the plugins to create e.g., AppImages from them.
 
 
-# Input plugin specification
+
+
+
+# Plugin specification
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+
+## Version history
+
+Versions are named using integer numbers. The number is monotonically increased for every new release.
+
+The current version of this document is `0`, which implies that the document is still work in progress. The initial release will be version `1`.
 
 
 ## Introduction
@@ -42,9 +51,33 @@ Example names:
 
 ## Common CLI parameters
 
+### Mandatory parameters
+
+All plugins MUST implement the following parameters:
+
+  - `--appdir`: The most important parameter. Relative (to current working directory) or absolute path to an AppDir which should be processed by the plugin application.
+  - `--plugin-api-version`: Plugins MUST return the version of the specification they implement in textual form in a single line. As of 2018, this is always version `0`, as the plugin system is still under development.
+
+If one of these arguments is missing, the plugin MUST exit with a non-zero code without modifying the AppDir.
+
+### Optional parameters
+
+The plugins MAY provide the following parameters:
+
+  - `--plugin-type`: Specifies the plugin type. If supported, the plugin MUST write a single line to stdout, containing either the words `input` or `output`. By default, plugins are assumed to be `input` plugins.
 
 
 ## Input plugin specification
 
 Input plugins SHOULD expect AppDirs that have been processed by linuxdeploy already (for instance, all shared libraries linked to the executables should be in place already). Therefore it is sufficient for them to scan the libraries directory to get a list of all shared dependencies. They MAY re-deploy shared dependencies again, though.
 
+### CLI parameters
+
+
+## Output plugins
+
+### CLI parameters
+
+Output plugins MUST implement the following CLI parameters:
+
+ - `--plugin-type`: unlike input plugins, output plugins MUST implement this parameter. See [the section above](#Common-CLI-parameters) for details.
