@@ -37,10 +37,10 @@ Plugins MUST be standalone applications. They MUST work with AppDirs. It is RECO
 
 Plugins MUST be named as follows:
 
-Regular expression, Python style:
+Regular expression, Perl style (uses [Boost.Regex] internally to match the filenames):
 
 ```
-^linuxdeploy-plugin-([^\s\.]+)(?:\..+)?$
+^linuxdeploy-plugin-([^\s\.-]+)(?:-[a-zA-Z0-9_]+)?(?:\..+)?$
 ```
 
 `.` represents only characters that may be used to name files on common Linux filesystems of course.
@@ -48,8 +48,9 @@ Regular expression, Python style:
 Example names:
 
  - `linuxdeploy-plugin-TEST`: valid
- - `linuxdeploy-plugin-TEST-TEST`: valid
+ - `linuxdeploy-plugin-TEST-TEST`: invalid ( - `linuxdeploy-plugin-TEST-TEST`: valid
  - `linuxdeploy-plugin-TEST.AppImage`: valid
+ - `linuxdeploy-plugin-x86_64.AppImage`: valid
 
 
 ## Common CLI parameters
