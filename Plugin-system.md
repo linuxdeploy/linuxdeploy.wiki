@@ -40,16 +40,19 @@ Plugins MUST be named as follows:
 Regular expression, Perl style (uses [Boost.Regex] internally to match the filenames):
 
 ```
-^linuxdeploy-plugin-([^\s\.-]+)(?:-[a-zA-Z0-9_]+)?(?:\..+)?$
+^linuxdeploy-plugin-([^\s\.-]+)(?:-[^\.]+)?(?:\..+)?$
 ```
 
 `.` represents only characters that may be used to name files on common Linux filesystems of course.
 
+Plugin names consist of the prefix `linuxdeploy-plugin-`, the actual plugin name and optionally a version identifier (can be used for architectures, actual versions etc.) which must be separated from the plugin name with another dash, and an optional file extension.
+
 Example names:
 
  - `linuxdeploy-plugin-TEST`: valid
- - `linuxdeploy-plugin-TEST-TEST`: invalid (the second `TEST` must be an architecture identifier)
- - `linuxdeploy-plugin-TEST-TEST`: valid
+ - `linuxdeploy-plugin-TEST-1.0`: valid
+ - `linuxdeploy-plugin-TEST-x86_64`: valid
+ - `linuxdeploy-plugin-TEST-1.0-x86_64`: valid
  - `linuxdeploy-plugin-TEST.AppImage`: valid
  - `linuxdeploy-plugin-TEST-x86_64.AppImage`: valid
 
