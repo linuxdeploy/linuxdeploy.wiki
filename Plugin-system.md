@@ -48,9 +48,10 @@ Regular expression, Perl style (uses [Boost.Regex] internally to match the filen
 Example names:
 
  - `linuxdeploy-plugin-TEST`: valid
- - `linuxdeploy-plugin-TEST-TEST`: invalid ( - `linuxdeploy-plugin-TEST-TEST`: valid
+ - `linuxdeploy-plugin-TEST-TEST`: invalid (the second `TEST` must be an architecture identifier)
+ - `linuxdeploy-plugin-TEST-TEST`: valid
  - `linuxdeploy-plugin-TEST.AppImage`: valid
- - `linuxdeploy-plugin-x86_64.AppImage`: valid
+ - `linuxdeploy-plugin-TEST-x86_64.AppImage`: valid
 
 
 ## Common CLI parameters
