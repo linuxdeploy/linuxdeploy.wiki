@@ -97,3 +97,15 @@ The plugin MAY implement the following parameters:
 Output plugins MUST implement the following CLI parameters:
 
  - `--plugin-type`: unlike input plugins, output plugins MUST implement this parameter. See [the section above](#Common-CLI-parameters) for details.
+
+
+## Controlling plugin behavior
+
+There is no way to have linuxdeploy forward parameters to plugins. This design decision has been made to keep this specification simple, and reduce the potential for issues due to parameter naming issues (e.g., if `--plugin-<name>-<parameter>` would have to be passed to the plugin as `--<parameter>`).
+
+Instead, plugin behavior may be controlled by environment variables the user can set before running linuxdeploy. Plugins may evaluate any environment variable they want to, but plugin developers are encouraged to prefix their variable names with `<plugin_name_upper>_`.
+
+```
+// TODO: specify optional --plugin-env-vars allowing plugins to provide some sort of "help text" for environment variables
+// linuxdeploy could make use of that and show them to the user in some way, e.g., in the --help text
+```
