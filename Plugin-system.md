@@ -35,6 +35,9 @@ The current version of this document is `0`, which implies that the document is 
 
 Plugins MUST be standalone applications. They MUST work with AppDirs. It is RECOMMENDED to write them in C++ for performance reasons, but they can OPTIONALLY also be written in other languages. They MUST ship with all their dependencies. Therefore, authors SHOULD ship them as application bundles (e.g., as AppImages).
 
+
+## Plugin naming
+
 Plugins MUST be named as follows:
 
 Regular expression, Perl style (uses [Boost.Regex] internally to match the filenames):
@@ -55,6 +58,17 @@ Example names:
  - `linuxdeploy-plugin-TEST-1.0-x86_64`: valid
  - `linuxdeploy-plugin-TEST.AppImage`: valid
  - `linuxdeploy-plugin-TEST-x86_64.AppImage`: valid
+
+
+## Plugin discovery
+
+The following locations are searched for plugins by linuxdeploy on startup:
+
+ - in case the linuxdeploy AppImage is used: next to the AppImage (*read: same directory*)
+ - next to the linuxdeploy binary (*read: same directory*)
+ - in any of the directories in `$PATH`
+
+linuxdeploy's `--list-plugins` can be used to verify that single plugins have been found. The plugin discovery follows the first-come-first-served principle, i.e., the first plugin found by the search algorithm will be used. If multiple plugin files are available, it is recommended to use `--list-plugins` to verify the right plugin is used.
 
 
 ## Common CLI parameters
