@@ -67,6 +67,7 @@ The following locations are searched for plugins by linuxdeploy on startup:
  - in case the linuxdeploy AppImage is used: next to the AppImage (*read: same directory*)
  - next to the linuxdeploy binary (*read: same directory*)
  - in any of the directories in `$PATH`
+ - in the current working directory
 
 linuxdeploy's `--list-plugins` can be used to verify that single plugins have been found. The plugin discovery follows the first-come-first-served principle, i.e., the first plugin found by the search algorithm will be used. If multiple plugin files are available, it is recommended to use `--list-plugins` to verify the right plugin is used.
 
