@@ -124,3 +124,10 @@ Instead, plugin behavior may be controlled by environment variables the user can
 // TODO: specify optional --plugin-env-vars allowing plugins to provide some sort of "help text" for environment variables
 // linuxdeploy could make use of that and show them to the user in some way, e.g., in the --help text
 ```
+
+## AppRun hooks
+
+Input plugins may create shell scripts in the directory `<AppDir root>/apprun-hooks/`. If linuxdeploy finds files in there, it will automatically create an `AppRun` script that `source`s all the scripts in this directory.
+
+Files placed in this directory **MUST** be idempotent (i.e., they must be able to deal with previous executions) and MUST NOT rely on any special order (i.e., if a plugin relies on environment variables that might also be set by another plugin, it should set those variables nevertheless or try to recognize on runtime whether the variables have been amended already; they SHOULD NOT just check for other files' existence, as their name may change at any time).
+
