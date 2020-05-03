@@ -105,6 +105,11 @@ The plugin MAY implement the following parameters:
    - Patterns MAY contain wildcard characters. If they do, the pattern MUST start with the following prefix: `fnmatch:`. The filenames will be matched using [`fnmatch()`](http://man7.org/linux/man-pages/man3/fnmatch.3.html). Example: `usr/lib/libQt5*.so*`.
 
 
+### Environment variables
+
+linuxdeploy input plugins can make use of `$LINUXDEPLOY`. This environment variable is set by linuxdeploy when the plugin is run through it, and could be set manually for debugging. This is especially useful to plugins which set up e.g., portable environments for scripting languages, as they can then easily use linuxdeploy to bundle additional dependencies.
+
+
 ## Output plugins
 
 ### CLI parameters
