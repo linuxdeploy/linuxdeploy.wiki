@@ -33,3 +33,15 @@ Another example would be having the `appimage` output plugin write the AppImage 
 [appimage]
 type = 2
 ```
+
+
+## Availability
+
+For the moment, linuxdeploy itself does not have any information to write to this file. This might change in the future, however, for now, it will not create the file itself.
+
+Plugins that wish to add information are encouraged to create the file if it does not exist.
+
+
+## Implementing support in applications
+
+Applications that process the information should expect the file to be unavailable. They need to use something like [`QCoreApplication::applicationDirPath()`](https://doc.qt.io/archives/qt-4.8/qcoreapplication.html#applicationDirPath) to find the path the current executable resides in, which should be the location of `linuxdeploy.conf`.
